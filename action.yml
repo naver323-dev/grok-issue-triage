@@ -1,0 +1,98 @@
+name: 'Grok Issue Triage'
+description: 'Label new issues, spot duplicates and ask for missing details automatically, powered by xAI Grok.'
+author: 'naver323-dev'
+branding:
+  icon: 'tag'
+  color: 'gray-dark'
+
+inputs:
+  xai-api-key:
+    description: 'Your xAI API key (store it as a secret, e.g. secrets.XAI_API_KEY). When empty, triage is skipped without failing.'
+    required: false
+    default: ''
+  github-token:
+    description: 'Token used to read issues, add labels and comment. Needs issues: write.'
+    required: false
+    default: ${{ github.token }}
+  model:
+    description: 'Grok model to use.'
+    required: false
+    default: 'grok-4.3'
+  language:
+    description: 'Language for the comment, e.g. English or Korean. "auto" replies in the language of the issue.'
+    required: false
+    default: 'auto'
+  labels:
+    description: 'Labels Grok may apply (comma or newline separated). Empty = every label in the repository.'
+    required: false
+    default: ''
+  exclude-labels:
+    description: 'Labels Grok must never apply, e.g. "release, wontfix".'
+    required: false
+    default: ''
+  max-labels:
+    description: 'Maximum number of labels to add.'
+    required: false
+    default: '3'
+  duplicate-detection:
+    description: 'Compare the issue with recent open issues and point out likely duplicates.'
+    required: false
+    default: 'true'
+  duplicate-search-limit:
+    description: 'How many recent open issues to compare against.'
+    required: false
+    default: '100'
+  comment:
+    description: 'When to comment: auto (only for missing details or duplicates), always, or never.'
+    required: false
+    default: 'auto'
+  instructions:
+    description: 'Extra triage instructions, e.g. "Use area:* labels for the affected package."'
+    required: false
+    default: ''
+  skip-label:
+    description: 'Issues with this label are not triaged.'
+    required: false
+    default: 'no-grok-triage'
+  triage-bots:
+    description: 'Also triage issues opened by bots.'
+    required: false
+    default: 'false'
+  issue-number:
+    description: 'Triage this issue instead of the one from the event (useful with workflow_dispatch).'
+    required: false
+    default: ''
+  max-output-tokens:
+    description: 'Maximum tokens Grok may generate.'
+    required: false
+    default: '4000'
+  reasoning-effort:
+    description: 'Optional reasoning effort passed to the model (supported values depend on the model).'
+    required: false
+    default: ''
+  api-base-url:
+    description: 'Base URL of the xAI API.'
+    required: false
+    default: 'https://api.x.ai/v1'
+  dry-run:
+    description: 'Print the result instead of labelling and commenting.'
+    required: false
+    default: 'false'
+
+outputs:
+  skipped:
+    description: '"true" when the issue was not triaged.'
+  kind:
+    description: 'bug, feature, question, documentation or other.'
+  summary:
+    description: 'One-sentence summary of the issue.'
+  labels:
+    description: 'Labels that were added, as a JSON array.'
+  duplicates:
+    description: 'Likely duplicate issue numbers, as a JSON array.'
+  comment-url:
+    description: 'URL of the triage comment, if one was posted.'
+
+runs:
+  using: 'node24'
+  main: 'src/index.js'

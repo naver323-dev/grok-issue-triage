@@ -1,0 +1,19 @@
+# Dogfooding: this repository triages its own issues with the action in this repo.
+name: Issue Triage
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./
+        with:
+          xai-api-key: ${{ secrets.XAI_API_KEY }}

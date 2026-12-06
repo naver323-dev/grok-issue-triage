@@ -1,0 +1,24 @@
+{
+  "name": "grok-issue-triage",
+  "version": "1.0.0",
+  "description": "Label new GitHub issues, spot duplicates and ask for missing details, powered by xAI Grok.",
+  "type": "module",
+  "private": true,
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "github-action",
+    "issue-triage",
+    "labels",
+    "grok",
+    "xai",
+    "ai"
+  ],
+  "author": "naver323-dev",
+  "license": "MIT"
+}
